@@ -1,0 +1,7 @@
+{
+  "id": "ordinal-teens",
+  "report": "humanize.ordinal(11) gives me \"11st\" and ordinal(12) gives \"12nd\". Pretty sure those should be 11th and 12th.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "easy"
+}

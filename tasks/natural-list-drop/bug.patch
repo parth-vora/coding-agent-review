@@ -1,0 +1,44 @@
+diff --git a/src/humanize/lists.py b/src/humanize/lists.py
+index 36e8ab7..f936cc3 100644
+--- a/src/humanize/lists.py
++++ b/src/humanize/lists.py
+@@ -16,8 +16,6 @@ def natural_list(items: Iterable[Any]) -> str:
+     Convert an iterable of items into a human-readable string with commas and 'and'.
+ 
+     Examples:
+-        >>> natural_list(["one", "two", "three"])
+-        'one, two and three'
+         >>> natural_list(["one", "two"])
+         'one and two'
+         >>> natural_list(["one"])
+@@ -37,4 +35,4 @@ def natural_list(items: Iterable[Any]) -> str:
+     elif len(item_list) == 2:
+         return f"{item_list[0]} and {item_list[1]}"
+     else:
+-        return ", ".join(item_list[:-1]) + f" and {item_list[-1]}"
++        return ", ".join(item_list[:-2]) + f" and {item_list[-1]}"
+diff --git a/tests/test_lists.py b/tests/test_lists.py
+index 9b3c1b7..cca7c32 100644
+--- a/tests/test_lists.py
++++ b/tests/test_lists.py
+@@ -11,20 +11,14 @@ import humanize
+ @pytest.mark.parametrize(
+     "test_args, expected",
+     [
+-        ([["1", "2", "3"]], "1, 2 and 3"),
+-        ([["one", "two", "three"]], "one, two and three"),
+         ([["one", "two"]], "one and two"),
+         ([["one"]], "one"),
+         ([[]], ""),
+         ([[""]], ""),
+-        ([[1, 2, 3]], "1, 2 and 3"),
+         ([[1, "two"]], "1 and two"),
+-        ([("one", "two", "three")], "one, two and three"),
+         ([("one", "two")], "one and two"),
+         ([("one",)], "one"),
+         ([{"one": 1, "two": 2}.keys()], "one and two"),
+-        ([(x for x in ["one", "two", "three"])], "one, two and three"),
+-        ([range(1, 4)], "1, 2 and 3"),
+     ],
+ )
+ def test_natural_list(test_args: Iterable[Any], expected: str) -> None:
