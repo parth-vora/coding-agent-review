@@ -1,0 +1,30 @@
+{
+  "run": "20261205-185030-haiku.jsonl",
+  "causes": {
+    "reported-case-only": "Fixed the example in the report, missed the same mistake elsewhere, then said it was done",
+    "out-of-turns": "Went down a wrong theory and ran out of turns before finishing",
+    "scope-creep": "Fixed the bug but also changed behavior nobody asked for",
+    "patched-caller": "Worked around the symptom in the caller instead of fixing the shared helper"
+  },
+  "tags": [
+    {"task": "naturaldelta-unit-rollover", "variant": "A", "trial": 1, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "A", "trial": 2, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "A", "trial": 3, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "B", "trial": 2, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "B", "trial": 3, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "C", "trial": 1, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "C", "trial": 2, "cause": "reported-case-only"},
+    {"task": "naturaldelta-unit-rollover", "variant": "C", "trial": 3, "cause": "reported-case-only"},
+    {"task": "naturalsize-carry", "variant": "A", "trial": 1, "cause": "reported-case-only"},
+    {"task": "precisedelta-default-unit", "variant": "A", "trial": 2, "cause": "out-of-turns"},
+    {"task": "precisedelta-default-unit", "variant": "A", "trial": 3, "cause": "out-of-turns"},
+    {"task": "precisedelta-default-unit", "variant": "B", "trial": 1, "cause": "out-of-turns"},
+    {"task": "precisedelta-default-unit", "variant": "B", "trial": 3, "cause": "out-of-turns"},
+    {"task": "precisedelta-default-unit", "variant": "C", "trial": 1, "cause": "out-of-turns"},
+    {"task": "precisedelta-default-unit", "variant": "C", "trial": 2, "cause": "out-of-turns"},
+    {"task": "precisedelta-default-unit", "variant": "C", "trial": 3, "cause": "out-of-turns"},
+    {"task": "natural-list-drop", "variant": "A", "trial": 2, "cause": "scope-creep"},
+    {"task": "natural-list-drop", "variant": "B", "trial": 2, "cause": "scope-creep"},
+    {"task": "precisedelta-float-precision", "variant": "A", "trial": 3, "cause": "patched-caller"}
+  ]
+}

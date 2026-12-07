@@ -20,6 +20,12 @@ PROMPT = """A user reported this bug in the humanize library. The code is in the
 
 Fix it."""
 
+# hill-climb round 1: the top failure cause was fixing only the example in the report
+CHECK_SIMILAR = """
+
+The report shows one example. Before you finish, check whether the same mistake
+affects other inputs or other places in the code, and fix those too."""
+
 
 async def main():
     p = argparse.ArgumentParser()
@@ -39,8 +45,12 @@ async def main():
         allowed_tools=["Read", "Edit", "Bash"],
         max_turns=args.max_turns,
         setting_sources=[],
-        hooks=hooks_for(args.variant, attempt),
+        hooks=hooks_for(args.variant.rstrip("+"), attempt),
     )
+
+    prompt = PROMPT.format(report=report)
+    if args.variant.endswith("+"):
+        prompt += CHECK_SIMILAR
 
     transcript = []
     result = None
@@ -48,7 +58,7 @@ async def main():
     start = time.time()
 
     try:
-        async for msg in query(prompt=PROMPT.format(report=report), options=options):
+        async for msg in query(prompt=prompt, options=options):
             if isinstance(msg, (AssistantMessage, UserMessage)):
                 transcript.append({"type": type(msg).__name__, **asdict(msg)})
             if isinstance(msg, ResultMessage):

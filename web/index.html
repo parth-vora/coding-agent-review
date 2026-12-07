@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="biz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should an AI coder check its own work? | Parth Vora</title>
+<meta name="description" content="I gave an AI 17 bugs to fix, 168 times, and tested whether making it double-check itself helps. Interactive, with real results.">
+<meta property="og:title" content="Should an AI coder check its own work? | Parth Vora">
+<meta property="og:description" content="17 planted bugs, 168 runs. The extra checks didn't help. One sentence did. Interactive, with the real results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coding-agent-review.vercel.app/">
+<meta property="og:image" content="https://coding-agent-review.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coding-agent-review.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap site-header">
+  <a href="https://theparthvora.com">Parth Vora</a>
+  <nav aria-label="Main">
+    <a href="https://theparthvora.com/work">Work</a>
+    <a class="btn" href="mailto:parthvoraa@gmail.com">Contact</a>
+  </nav>
+</header>
+
+<div class="modebar">
+  <div class="wrap">
+    <span class="muted">explain it</span>
+    <div class="switch" role="group" aria-label="Explanation level">
+      <button data-mode="biz" aria-pressed="true">simple</button>
+      <button data-mode="tech" aria-pressed="false">technical</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="section">
+  <div class="section-head">
+    <h1>Should an AI coder check its own work?</h1>
+    <span class="muted" aria-hidden="true">~/work/agent-selfcheck</span>
+  </div>
+  <p class="b">Companies pay for AI that writes code. Sometimes it says "done" and it isn't. I tested whether paying for extra checks fixes that.</p>
+  <p class="s">AI coders say "done!" when they aren't. So I tested 3 ways of making one double-check itself, on 17 bugs, 168 times.</p>
+  <p class="t">Eval of self-verification for coding agents: bare vs. a test-loop Stop hook vs. an LLM-reviewer Stop hook. Claude Haiku 4.5, 17 planted bugs, 3 trials each, hidden-test grading.</p>
+  <div class="stats" id="headline"></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#agent"><span>01</span> the agent</a>
+    <a href="#eval"><span>02</span> the test</a>
+    <a href="#fair"><span>03</span> no cheating</a>
+    <a href="#hooks"><span>04</span> checkpoints</a>
+    <a href="#judge"><span>05</span> AI judging AI</a>
+    <a href="#variance"><span>06</span> luck or real?</a>
+    <a href="#failures"><span>07</span> why it failed</a>
+    <a href="#hill"><span>08</span> hill climbing</a>
+    <a href="#verdict"><span>09</span> verdict</a>
+  </nav>
+</section>
+
+<div class="grid">
+
+  <div class="panel" id="agent">
+    <span class="title">01 · the agent</span>
+    <span class="aside t">agent loop</span>
+    <p class="b">An <b>AI coder</b> is like a junior developer that works by itself. Watch one fix a bug, step by step:</p>
+    <p class="s">A <b>coding agent</b> is an AI that fixes code on its own. It loops: look, change, test, repeat. Step through a real one:</p>
+    <p class="t">Claude Agent SDK, tools = Read / Edit / Bash / Grep / Glob, max 30 turns, no user settings loaded. Each step below is one tool call from a real transcript.</p>
+    <div class="replay">
+      <div class="controls">
+        <button class="btn" id="replay-next">next step</button>
+        <button class="btn" id="replay-play">play</button>
+        <button class="link" id="replay-reset">restart</button>
+        <span class="muted" id="replay-count"></span>
+      </div>
+      <ol class="steps" id="replay-steps"></ol>
+    </div>
+  </div>
+
+  <div class="panel" id="eval">
+    <span class="title">02 · the test</span>
+    <span class="aside t">eval design</span>
+    <p class="b">To grade the AI fairly, I gave it bugs where I already knew the answer. Here's one. Pick a list:</p>
+    <p class="s">To test the AI, I broke real code on purpose, so I know the right answer. Here's one bug. Pick a list:</p>
+    <p class="t">17 bugs planted in <a href="https://github.com/python-humanize/humanize">humanize</a>, each with a user-style report and a hidden pytest file. Below is a JS port of the real function and the bug.</p>
+    <div class="chips" id="list-chips" role="group" aria-label="Example lists"></div>
+    <div class="compare">
+      <div><div class="muted">real code</div><div class="out" id="list-good"></div></div>
+      <div><div class="muted">my broken version</div><div class="out" id="list-bad"></div></div>
+    </div>
+    <p class="note">The AI never sees the bug I made. It only gets a complaint, like a real user would send: <i id="list-report"></i></p>
+  </div>
+
+  <div class="panel" id="fair">
+    <span class="title">03 · no cheating</span>
+    <span class="aside t">leakage + sandboxing</span>
+    <p class="b">A test is only worth something if the AI can't see the answers. So it never could.</p>
+    <p class="s">If the AI can peek at the answer key, the score is fake. So each run happens in a sealed box.</p>
+    <p class="t">Fresh Docker container per attempt. Git history is rebuilt after the bug is applied, so <code>git log</code>/<code>git diff</code> can't reveal it. Hidden tests are copied in only after the agent stops.</p>
+    <div class="two-col">
+      <div>
+        <div class="col-title">the AI sees</div>
+        <ul class="plain">
+          <li>the broken code</li>
+          <li>the complaint</li>
+          <li>the normal tests <span class="muted">(some removed)</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">only the grader sees</div>
+        <ul class="plain">
+          <li><button class="link" data-reveal="hidden-test">the hidden test (show)</button></li>
+          <li><button class="link" data-reveal="planted-bug">the bug I planted (show)</button></li>
+        </ul>
+      </div>
+    </div>
+    <pre class="code" id="hidden-test" hidden></pre>
+    <pre class="code" id="planted-bug" hidden></pre>
+    <p class="note b">Setting up a fair test took longer than running it.</p>
+    <p class="note s">Fun one: the AI kept committing its own work with git, which hid its changes from my reviewer. Took me a while to figure that out.</p>
+    <p class="note t">For 8/17 bugs the patch also deletes the visible tests that would catch it, so the agent can't just run the suite. Every task is validated both ways: hidden test passes on clean code, fails on buggy code.</p>
+  </div>
+
+  <div class="panel" id="hooks">
+    <span class="title">04 · checkpoints</span>
+    <span class="aside t">Stop hook</span>
+    <p class="b">First idea: an <b>automatic quality gate</b>. Before the AI can hand in work, the tests run, and if they fail it has to keep going.</p>
+    <p class="s">First idea: a <b>checkpoint</b>. When the AI says it's done, run the tests. If they fail, it goes back to work.</p>
+    <p class="t">Variant B: a Stop hook runs <code>ruff</code> + <code>pytest</code>. On failure it returns <code>{"decision": "block"}</code> with the output, and the agent keeps going.</p>
+    <div class="hook-demo">
+      <button class="btn" id="hook-go">try it</button>
+      <pre class="term small" id="hook-log"><div class="line"><span class="who">$</span><span class="txt">waiting for the AI…</span></div></pre>
+    </div>
+    <p class="finding" id="hook-finding"></p>
+  </div>
+
+  <div class="panel" id="judge">
+    <span class="title">05 · AI judging AI</span>
+    <span class="aside t">LLM-as-judge</span>
+    <p class="b">Second idea: have a <b>second AI review the work</b>, kind of like a manager signing off. Try being the manager:</p>
+    <p class="s">Second idea: have a <b>second AI review the fix</b> before it counts. Try reviewing these yourself first.</p>
+    <p class="t">Variant C: the Stop hook spawns a fresh-context reviewer (Read-only) with the bug report and <code>git diff start</code>. <code>VERDICT: FAIL</code> blocks the stop, max 3 times.</p>
+    <div class="judge-card" id="judge-card"></div>
+    <p class="finding" id="judge-finding" hidden></p>
+  </div>
+
+  <div class="panel" id="variance">
+    <span class="title">06 · luck or real?</span>
+    <span class="aside t">variance</span>
+    <p class="b">AI results vary run to run, like sales week to week. One good week isn't a trend. Hit rerun:</p>
+    <p class="s">AI is a bit random. Run the same thing twice, get different scores. Hit rerun and watch the winner change:</p>
+    <p class="t">Bootstrap: each click resamples the 51 real attempts per variant with replacement. Reported numbers alone hide this.</p>
+    <div class="controls">
+      <button class="btn" id="resample">rerun</button>
+      <button class="link" id="resample-real">show real results</button>
+    </div>
+    <div class="bars" id="variance-bars"></div>
+    <p class="finding" id="variance-note"></p>
+  </div>
+
+  <div class="panel" id="failures">
+    <span class="title">07 · why it failed</span>
+    <span class="aside t">error analysis</span>
+    <p class="b">The score tells you <i>that</i> it failed. Reading the failures tells you <i>what to fix</i>. Click one:</p>
+    <p class="s">The score says <i>what</i> failed. I read all 19 failures to learn <i>why</i>. Click one:</p>
+    <p class="t">Manual taxonomy over every failed transcript. Score alone can't tell you what to change; this can.</p>
+    <div class="bars clickable" id="cause-list"></div>
+    <div class="cause-detail" id="cause-detail"></div>
+  </div>
+
+  <div class="panel" id="hill">
+    <span class="title">08 · hill climbing</span>
+    <span class="aside t">iterate on evals</span>
+    <p class="b"><b>Hill climbing</b> = find the #1 problem, fix it, measure, repeat. My fix was one sentence of instructions:</p>
+    <p class="s"><b>Hill climbing</b>: fix the biggest problem, measure again, repeat. My fix for #1 was a single sentence. Flip it on:</p>
+    <p class="t">One prompt change aimed at the top failure cause, rerun as B+ on 5 tasks × 3 trials (one already-solved task as a control).</p>
+    <label class="toggle"><input type="checkbox" id="hill-toggle"><span class="knob" aria-hidden="true"></span> add the sentence</label>
+    <blockquote id="hill-sentence">"Before you finish, check whether the same mistake affects other inputs or other places in the code, and fix those too."</blockquote>
+    <div id="hill-grid" class="hill-grid"></div>
+    <p class="finding" id="hill-note"></p>
+  </div>
+
+  <div class="panel" id="verdict">
+    <span class="title">09 · verdict</span>
+    <ul class="plain verdict">
+      <li><span class="n">1</span><span class="b">The extra test gate didn't catch anything. The AI was already running tests.</span><span class="s">The AI already tests its own work. A checkpoint on top caught nothing.</span><span class="t">Agents already self-verify (pytest in 50/51 bare runs), so a test-loop hook is redundant. Its only blocks were lint.</span></li>
+      <li><span class="n">2</span><span class="b">The AI reviewer cost about 40% more and let the same mistakes through.</span><span class="s">An AI reviewer missed the same bugs and cost ~40% more per fix.</span><span class="t">The LLM judge shares the agent's blind spots: approved 3/3 wrong fixes, +43% $/fix vs. bare.</span></li>
+      <li><span class="n">3</span><span class="b">What actually worked was reading the failures. One sentence fixed the biggest problem.</span><span class="s">What helped was reading the failures and going after the most common one.</span><span class="t">Error analysis plus one targeted prompt change beat both architectural checks.</span></li>
+    </ul>
+    <p class="note">Limits: one model, one small library, 3 tries per bug. Good for spotting why, not exact numbers.</p>
+    <p class="note">About $33 in API costs all in. <a href="https://github.com/parth-vora/coding-agent-review">Code and raw results on GitHub.</a></p>
+  </div>
+
+</div>
+</main>
+
+<footer class="wrap site-footer">
+  <p aria-hidden="true"><span class="muted">$ </span>thanks for stopping by.<span class="cursor"></span></p>
+  <p class="muted" style="margin-top:80px">new york</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

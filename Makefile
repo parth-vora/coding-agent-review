@@ -27,3 +27,12 @@ summary:
 
 failures:
 	uv run python -m evals.show $(FILES) $(ARGS)
+
+site:
+	uv run python -m evals.export_site
+
+serve: site
+	cd web && python3 -m http.server 8000
+
+deploy: site
+	cd web && vercel deploy --prod --yes

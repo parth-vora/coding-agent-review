@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 import tempfile
 import threading
 import time
@@ -12,15 +11,15 @@ from evals.grade import grade
 from evals.tasks import ROOT, load_tasks, make_workspace
 
 MODELS = {
-    "haiku": {"api": "claude-haiku-4-5", "vertex": "claude-haiku-4-5@20251001"},
-    "sonnet": {"api": "claude-sonnet-4-5", "vertex": "claude-sonnet-4-5@20250929"},
+    "haiku": "claude-haiku-4-5",
+    "sonnet": "claude-sonnet-4-5",
 }
 
 lock = threading.Lock()
 
 
 def attempt(task, variant, model, trial, out_file, max_turns):
-    model_id = MODELS[model]["vertex" if os.environ.get("CLAUDE_CODE_USE_VERTEX") else "api"]
+    model_id = MODELS[model]
 
     with tempfile.TemporaryDirectory() as tmp:
         ws, out = Path(tmp) / "work", Path(tmp) / "out"
