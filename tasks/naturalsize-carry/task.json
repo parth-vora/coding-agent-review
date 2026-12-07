@@ -1,0 +1,7 @@
+{
+  "id": "naturalsize-carry",
+  "report": "naturalsize(999_999) returns \"1000.0 kB\". Should be \"1.0 MB\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "medium"
+}

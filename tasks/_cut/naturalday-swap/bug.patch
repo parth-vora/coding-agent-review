@@ -1,0 +1,17 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..5855808 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -351,10 +351,10 @@ def naturalday(value: dt.date | dt.datetime, format: str = "%b %d") -> str:
+     if delta.days == 0:
+         return _("today")
+ 
+-    if delta.days == 1:
++    if delta.days == -1:
+         return _("tomorrow")
+ 
+-    if delta.days == -1:
++    if delta.days == 1:
+         return _("yesterday")
+ 
+     return value.strftime(format)

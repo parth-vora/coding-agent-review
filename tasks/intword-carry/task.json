@@ -1,0 +1,7 @@
+{
+  "id": "intword-carry",
+  "report": "intword(999_999_999) shows \"1000.0 million\" on our dashboard instead of \"1.0 billion\". Happens for anything just under a round number.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

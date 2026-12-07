@@ -1,0 +1,13 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..d8418bb 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -83,7 +83,7 @@ def _date_and_delta(
+         delta = value
+     else:
+         try:
+-            value = value if precise else round(value)
++            value = round(value) if precise else value
+             delta = dt.timedelta(seconds=value)
+             date = now - delta
+         except (ValueError, TypeError):

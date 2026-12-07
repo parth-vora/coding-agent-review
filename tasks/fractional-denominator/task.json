@@ -1,0 +1,7 @@
+{
+  "id": "fractional-denominator",
+  "report": "fractional() gives weird answers for some decimals. 0.123 comes back as \"8/65\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "medium"
+}

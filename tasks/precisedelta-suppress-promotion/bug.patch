@@ -1,0 +1,25 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..f640213 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -617,16 +617,16 @@ def precisedelta(
+     # Due to rounding, it could be that a unit is high enough to be promoted to a higher
+     # unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0
+     # minutes and one hour more.
+-    if msecs >= 1_000 and SECONDS not in suppress_set:
++    if msecs >= 1_000:
+         msecs -= 1_000
+         secs += 1
+-    if secs >= 60 and MINUTES not in suppress_set:
++    if secs >= 60:
+         secs -= 60
+         minutes += 1
+-    if minutes >= 60 and HOURS not in suppress_set:
++    if minutes >= 60:
+         minutes -= 60
+         hours += 1
+-    if hours >= 24 and DAYS not in suppress_set:
++    if hours >= 24:
+         hours -= 24
+         days += 1
+     # When adjusting we should not deal anymore with fractional days as all rounding has

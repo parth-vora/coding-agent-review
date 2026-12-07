@@ -1,0 +1,7 @@
+{
+  "id": "precisedelta-float-precision",
+  "report": "precisedelta(90.123) gives \"1 minute and 30 seconds\". Where did the .123 go? The docs show decimals on the seconds.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

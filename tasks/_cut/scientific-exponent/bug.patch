@@ -1,0 +1,15 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..7cd7d50 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -453,9 +453,7 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
+     fmt = f"{{:.{int(precision)}e}}"
+     n = fmt.format(value)
+     part1, part2 = n.split("e")
+-    # Normalise exponent: int() strips the "+" sign and leading zeros,
+-    # while preserving "-" and a single "0" for 10⁰.
+-    return part1 + " x 10" + str(int(part2)).translate(_SUPERSCRIPT_TRANS)
++    return part1 + " x 10" + part2.translate(_SUPERSCRIPT_TRANS)
+ 
+ 
+ def clamp(

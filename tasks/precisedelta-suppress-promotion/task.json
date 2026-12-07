@@ -1,0 +1,7 @@
+{
+  "id": "precisedelta-suppress-promotion",
+  "report": "We call precisedelta with suppress=[\"hours\"] so long durations come out in minutes. Sometimes hours show up anyway.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

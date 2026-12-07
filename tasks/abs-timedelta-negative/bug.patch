@@ -1,0 +1,17 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..34c07ee 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -61,7 +61,11 @@ def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:
+     Returns:
+         datetime.timedelta: Absolute timedelta.
+     """
+-    return abs(delta)
++    import datetime as dt
++
++    return dt.timedelta(
++        days=abs(delta.days), seconds=delta.seconds, microseconds=delta.microseconds
++    )
+ 
+ 
+ def _date_and_delta(

@@ -1,0 +1,7 @@
+{
+  "id": "precisedelta-default-unit",
+  "report": "After upgrading, precisedelta(3.5) returns \"3 seconds and 500 milliseconds\". It used to say \"3.50 seconds\". We didn't change how we call it.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "medium"
+}

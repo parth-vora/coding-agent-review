@@ -1,0 +1,7 @@
+{
+  "id": "naturaldate-past-year",
+  "report": "naturaldate(date(2019, 3, 4)) gives \"Mar 04\" with no year, so old dates look like they're from this year. Dates far in the future do get a year.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "medium"
+}

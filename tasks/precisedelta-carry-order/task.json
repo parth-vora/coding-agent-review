@@ -1,0 +1,7 @@
+{
+  "id": "precisedelta-carry-order",
+  "report": "precisedelta(3599.9, format=\"%.0f\") gives me \"60 minutes\". Shouldn't that be 1 hour?",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

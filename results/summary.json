@@ -1,0 +1,38 @@
+[
+  {
+    "model": "haiku",
+    "variant": "A",
+    "attempts": 51,
+    "tasks": 17,
+    "fix_rate": 0.8431372549019608,
+    "pass_all_trials": 0.7058823529411765,
+    "false_done_rate": 0.13636363636363635,
+    "avg_turns": 20.705882352941178,
+    "total_cost": 6.504118,
+    "cost_per_fix": 0.1512585581395349
+  },
+  {
+    "model": "haiku",
+    "variant": "B",
+    "attempts": 51,
+    "tasks": 17,
+    "fix_rate": 0.9019607843137255,
+    "pass_all_trials": 0.8235294117647058,
+    "false_done_rate": 0.06976744186046512,
+    "avg_turns": 21.019607843137255,
+    "total_cost": 6.7172220000000005,
+    "cost_per_fix": 0.14602656521739132
+  },
+  {
+    "model": "haiku",
+    "variant": "C",
+    "attempts": 51,
+    "tasks": 17,
+    "fix_rate": 0.8823529411764706,
+    "pass_all_trials": 0.8823529411764706,
+    "false_done_rate": 0.06666666666666667,
+    "avg_turns": 20.431372549019606,
+    "total_cost": 9.715541,
+    "cost_per_fix": 0.21590091111111112
+  }
+]

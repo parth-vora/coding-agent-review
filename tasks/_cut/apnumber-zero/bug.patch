@@ -1,0 +1,34 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..b4f7763 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -304,8 +304,6 @@ def apnumber(value: NumberOrString) -> str:
+ 
+     Examples:
+       ```pycon
+-      >>> apnumber(0)
+-      'zero'
+       >>> apnumber(5)
+       'five'
+       >>> apnumber(10)
+@@ -335,7 +333,7 @@ def apnumber(value: NumberOrString) -> str:
+         value = int(value)
+     except (TypeError, ValueError):
+         return str(value)
+-    if not 0 <= value < 10:
++    if not 0 < value < 10:
+         return str(value)
+     return _(_APNUMBER_WORDS[value])
+ 
+diff --git a/tests/test_number.py b/tests/test_number.py
+index 5fb12fa..0c59090 100644
+--- a/tests/test_number.py
++++ b/tests/test_number.py
+@@ -192,7 +192,6 @@ def test_intword_rounding_rollover() -> None:
+ @pytest.mark.parametrize(
+     "test_input, expected",
+     [
+-        (0, "zero"),
+         (1, "one"),
+         (2, "two"),
+         (4, "four"),

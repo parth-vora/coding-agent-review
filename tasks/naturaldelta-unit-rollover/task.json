@@ -1,0 +1,7 @@
+{
+  "id": "naturaldelta-unit-rollover",
+  "report": "Our activity feed sometimes says a user was \"last seen 60 minutes ago\". Feels like that should just say an hour. We use humanize for these.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

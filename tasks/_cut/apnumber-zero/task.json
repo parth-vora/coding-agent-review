@@ -1,0 +1,7 @@
+{
+  "id": "apnumber-zero",
+  "report": "apnumber(0) returns \"0\". Every other single digit gets spelled out, so I'd expect \"zero\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "easy"
+}

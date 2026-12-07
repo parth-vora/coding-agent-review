@@ -1,0 +1,13 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..2f1d3b1 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -475,7 +475,7 @@ def _suppress_lower_units(min_unit: Unit, suppress: Iterable[Unit]) -> set[Unit]
+ 
+ def precisedelta(
+     value: dt.timedelta | float | None,
+-    minimum_unit: str = "seconds",
++    minimum_unit: str = "milliseconds",
+     suppress: Iterable[str] = (),
+     format: str = "%0.2f",
+ ) -> str:

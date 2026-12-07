@@ -1,0 +1,13 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..7dec12a 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -167,7 +167,7 @@ def naturaldelta(
+     delta = abs(delta)
+     years = delta.days // 365
+     days = delta.days % 365
+-    num_months = round(days / 30.5)
++    num_months = int(days / 30.5)
+ 
+     if years == 0 and days < 1:
+         if delta.seconds == 0:

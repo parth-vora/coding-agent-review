@@ -1,0 +1,7 @@
+{
+  "id": "abs-timedelta-negative",
+  "report": "The countdown on our event page uses naturaltime() and says the event is \"a day from now\" when it actually starts in 10 minutes.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

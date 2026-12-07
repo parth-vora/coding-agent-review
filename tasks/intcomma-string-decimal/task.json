@@ -1,0 +1,7 @@
+{
+  "id": "intcomma-string-decimal",
+  "report": "We read numbers from a CSV so they come in as strings. intcomma(\"1234.5\") gives \"1,234\" but intcomma(1234.5) gives \"1,234.5\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "medium"
+}

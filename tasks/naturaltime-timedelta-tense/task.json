@@ -1,0 +1,7 @@
+{
+  "id": "naturaltime-timedelta-tense",
+  "report": "If I pass a timedelta to naturaltime() it says \"30 minutes from now\" for something that happened 30 minutes ago. Passing a datetime works fine.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "medium"
+}

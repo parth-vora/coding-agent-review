@@ -1,0 +1,7 @@
+{
+  "id": "naturaldelta-twelve-months",
+  "report": "The \"member for\" line on our profile pages sometimes says \"12 months\". Shouldn't that be a year? It's humanize.naturaldelta under the hood.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "hard"
+}

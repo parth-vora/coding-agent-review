@@ -1,0 +1,7 @@
+{
+  "id": "clamp-floor-token",
+  "report": "clamp(0.001, format=\"{:.0%}\", floor=0.01) returns \">1%\". It's below the floor, so I expected \"<1%\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "easy"
+}

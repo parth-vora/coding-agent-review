@@ -1,0 +1,13 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..87926f5 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -79,7 +79,7 @@ def _date_and_delta(
+         date = value
+         delta = now - value
+     elif isinstance(value, dt.timedelta):
+-        date = now - value
++        date = now + value
+         delta = value
+     else:
+         try:

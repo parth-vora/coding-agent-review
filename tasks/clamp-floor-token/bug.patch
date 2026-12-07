@@ -1,0 +1,44 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..bc3649c 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -475,14 +475,10 @@ def clamp(
+         ```pycon
+         >>> clamp(123.456)
+         '123.456'
+-        >>> clamp(0.0001, floor=0.01)
+-        '<0.01'
+         >>> clamp(0.99, format="{:.0%}", ceil=0.99)
+         '99%'
+         >>> clamp(0.999, format="{:.0%}", ceil=0.99)
+         '>99%'
+-        >>> clamp(1, format=intword, floor=1e6, floor_token="under ")
+-        'under 1.0 million'
+         >>> clamp(None) is None
+         True
+ 
+@@ -516,7 +512,7 @@ def clamp(
+ 
+     if floor is not None and value < floor:
+         value = floor
+-        token = floor_token
++        token = ceil_token
+     elif ceil is not None and value > ceil:
+         value = ceil
+         token = ceil_token
+diff --git a/tests/test_number.py b/tests/test_number.py
+index 5fb12fa..cb5eca6 100644
+--- a/tests/test_number.py
++++ b/tests/test_number.py
+@@ -283,11 +283,8 @@ def test_scientific(test_args: list[typing.Any], expected: str) -> None:
+         ([1], "1"),
+         ([None], None),
+         ([0.0001, "{:.0%}"], "0%"),
+-        ([0.0001, "{:.0%}", 0.01], "<1%"),
+         ([0.9999, "{:.0%}", None, 0.99], ">99%"),
+-        ([0.0001, "{:.0%}", 0.01, None, "under ", None], "under 1%"),
+         ([0.9999, "{:.0%}", None, 0.99, None, "above "], "above 99%"),
+-        ([1, humanize.intword, 1e6, None, "under "], "under 1.0 million"),
+         ([math.nan], "NaN"),
+         ([math.inf], "+Inf"),
+         ([-math.inf], "-Inf"),

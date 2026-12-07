@@ -21,3 +21,9 @@ check-tasks: image
 
 eval: image
 	uv run --env-file .env python -m evals.run $(if $(QUICK),--quick) $(ARGS)
+
+summary:
+	uv run python -m evals.summarize $(FILES)
+
+failures:
+	uv run python -m evals.show $(FILES) $(ARGS)

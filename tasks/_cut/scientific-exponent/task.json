@@ -1,0 +1,7 @@
+{
+  "id": "scientific-exponent",
+  "report": "scientific(500) prints \"5.00 x 10+⁰²\". The plus sign and the extra zero look broken.",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "easy"
+}

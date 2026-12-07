@@ -1,0 +1,7 @@
+{
+  "id": "fractional-negative",
+  "report": "fractional(-1.3) gives \"-1 -3/10\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "easy"
+}

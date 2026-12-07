@@ -1,0 +1,7 @@
+{
+  "id": "naturalday-swap",
+  "report": "naturalday() is backwards for me. I pass tomorrow's date and it says \"yesterday\".",
+  "patch": "bug.patch",
+  "hidden_test": "test_hidden.py",
+  "difficulty": "easy"
+}
