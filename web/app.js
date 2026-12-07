@@ -323,6 +323,35 @@ function hill(data) {
   draw();
 }
 
+const TOOLS = [
+  ["AI models", "Claude Haiku 4.5", "Anthropic's fast, low-cost model.", "Did the fixing in all 168 runs, and played the reviewer in the third setup."],
+  ["AI models", "Claude Agent SDK", "Anthropic's framework for building agents that use tools.", "Ran the agent loop, gave it tools to read, edit and run code, and has the Stop hook both checks plug into."],
+  ["AI models", "Anthropic API", "How code talks to Claude.", "Every model call went through it. About $33 all in."],
+  ["Evaluation", "humanize", "A popular open-source Python library for friendly numbers and dates.", "The real codebase I planted the 17 bugs in."],
+  ["Evaluation", "pytest", "Python's standard testing tool.", "Ran the hidden tests that decided pass or fail, and the tests inside the checkpoint."],
+  ["Evaluation", "ruff", "A fast Python linter.", "Part of the checkpoint. It caused all 4 of the checkpoint's blocks."],
+  ["Infrastructure", "Docker", "Runs software in sealed, throwaway containers.", "A fresh container for every attempt, so no run could see or affect another."],
+  ["Infrastructure", "uv", "A fast Python package manager.", "Locked the exact package versions inside the container."],
+  ["Infrastructure", "Vercel", "Hosting for websites.", "Hosts this page."],
+  ["Infrastructure", "HTML, CSS, JavaScript", "The basic building blocks of the web.", "This page, with no framework. The data comes from a script that reads the raw results."],
+];
+function tools() {
+  const groups = ["All", ...new Set(TOOLS.map((t) => t[0]))];
+  const f = $("tool-filter"), list = $("tool-list");
+  f.innerHTML = groups.map((g) => `<button class="chip" data-g="${g}" aria-pressed="${g === "All"}">${g}</button>`).join("");
+  const draw = (g) => {
+    f.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.g === g));
+    const shown = TOOLS.filter((t) => g === "All" || t[0] === g);
+    list.innerHTML = [...new Set(shown.map((t) => t[0]))].map((grp) =>
+      `<div class="tool-group"><div class="col-title">${grp}</div>` +
+      shown.filter((t) => t[0] === grp).map(([, name, what, here]) =>
+        `<div class="tool"><div><b>${name}</b></div><div class="muted">${what}</div>` +
+        `<div class="here"><span class="tag">here</span>${here}</div></div>`).join("") + `</div>`).join("");
+  };
+  f.addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) draw(c.dataset.g); });
+  draw("All");
+}
+
 fetch("data.json").then((r) => r.json()).then((data) => {
   const A = data.summary.find((s) => s.variant === "A");
   const runs = data.attempts.length;
@@ -341,4 +370,5 @@ fetch("data.json").then((r) => r.json()).then((data) => {
   variance(data);
   failures(data);
   hill(data);
+  tools();
 });

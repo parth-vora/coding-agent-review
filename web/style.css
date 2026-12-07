@@ -306,5 +306,11 @@ table.data.compact td { text-align: left; padding-right: 20px; }
 .topic:hover { border-color: var(--ink); }
 .topic.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .topic.active .kind { color: oklch(0.75 0 0); }
-.topic-detail { margin-top: 16px; border-left: 2px solid var(--ink); padding-left: 12px; min-height: 6em; animation: in 200ms ease-out; }
+.topic-detail { margin-top: 16px; border-left: 2px solid var(--ink); padding-left: 12px; min-height: 6em; }
 .topic-detail p { margin: 4px 0; }
+
+.tool-group { margin-top: 20px; }
+.tool { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.tool:last-child { border-bottom: 0; }
+.tool .here { margin-top: 6px; }
+.tool .tag { display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--ink); padding: 0 6px; margin-right: 10px; vertical-align: 1px; }
